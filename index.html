@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glühweinkasse</title>
+<meta name="description" content="Die Kassen-App für den Weihnachtsmarkt: deine Getränke, deine Preise, Pfand inklusive. In Sekunden auf jedem Mitarbeiter-Handy und komplett offline.">
+<meta name="theme-color" content="#0f241b">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Glühweinkasse · Die Kassen-App für den Weihnachtsmarkt">
+<meta property="og:description" content="Schneller kassieren. Mehr Zeit für Glühwein. Angepasst an deinen Stand, läuft offline auf jedem Handy.">
+<meta property="og:image" content="icon-192.png">
+<link rel="stylesheet" href="fonts/site-fonts.css">
+<style>
+:root {
+  --night: #0f241b;
+  --night-2: #16352a;
+  --night-ink: #f4efe4;
+  --night-muted: #b9c6bd;
+  --cream: #f6f0e4;
+  --cream-2: #efe6d3;
+  --paper: #fffdf8;
+  --ink: #1a1f1b;
+  --muted: #5b625c;
+  --line: #e3d9c4;
+  --wine: #8f1d2c;
+  --wine-2: #6e1420;
+  --wine-soft: #f4e3e2;
+  --gold: #d9a640;
+  --gold-ink: #b7851f;
+  --pine: #1f6b52;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 22px;
+  --wrap: 1120px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.08; margin: 0; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+h2 em, h1 em { font-style: italic; font-weight: 500; }
+.kicker { font-size: .78rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--wine); margin: 0 0 14px; }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 640px; margin: 18px 0 0; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px; border-radius: 14px; border: 0; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:active { transform: translateY(1px); }
+.btn-gold { background: var(--gold); color: #24180a; box-shadow: 0 8px 24px -10px rgba(217,166,64,.8); }
+.btn-gold:hover { background: #e4b552; }
+.btn-line { background: transparent; color: var(--night-ink); border: 1.5px solid rgba(244,239,228,.35); }
+.btn-line:hover { border-color: rgba(244,239,228,.7); }
+.btn-wine { background: var(--wine); color: #fff; }
+.btn-wine:hover { background: var(--wine-2); }
+.btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(15,36,27,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+.nav .wrap { display: flex; align-items: center; gap: 20px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--night-ink); }
+.brand img { width: 38px; height: 38px; border-radius: 10px; }
+.brand b { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; }
+.nav-links { display: flex; gap: 26px; margin-left: auto; }
+.nav-links a { color: var(--night-muted); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.nav-links a:hover { color: var(--night-ink); }
+.nav .btn { height: 42px; padding: 0 18px; font-size: .92rem; }
+@media (max-width: 860px) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: var(--night-ink);
+  background: radial-gradient(1200px 600px at 80% 10%, #1f4a39 0%, transparent 60%), radial-gradient(900px 500px at 0% 100%, #0b1c15 0%, transparent 55%), var(--night); }
+.snow { position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 120px 80px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 200px 20px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 260px 140px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 60px 170px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 170px 210px, #fff 50%, transparent 51%);
+  background-size: 300px 240px; animation: snow 40s linear infinite; }
+@keyframes snow { to { background-position: 60px 960px; } }
+@media (prefers-reduced-motion: reduce) { .snow { animation: none; } html { scroll-behavior: auto; } }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+.hero .kicker { color: var(--gold); }
+.hero h1 { font-size: clamp(2.6rem, 6.2vw, 4.7rem); }
+.hero h1 em { color: var(--gold); display: block; }
+.hero p.intro { font-size: 1.14rem; color: var(--night-muted); max-width: 540px; margin: 24px 0 0; }
+.hero p.intro b { color: var(--night-ink); }
+.ticks { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+.ticks li { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.ticks .ic { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,.08); font-size: 1.05rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.fine { margin-top: 18px; font-size: .88rem; color: var(--night-muted); }
+
+.stage { position: relative; height: 600px; }
+.phone { position: absolute; width: 270px; border-radius: 42px; padding: 10px; background: #f8f8f6; box-shadow: 0 40px 80px -30px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.08), inset 0 0 0 2px #e4e4e0; }
+.phone img { border-radius: 32px; width: 100%; aspect-ratio: 390/870; object-fit: cover; object-position: top; border-top: 30px solid #f3f5f2; background: #f3f5f2; }
+.phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 76px; height: 20px; transform: translateX(-50%); background: #111; border-radius: 12px; z-index: 2; }
+.stage .p1 { left: 4%; top: 30px; transform: rotate(-4deg); z-index: 2; }
+.stage .p2 { right: 0; top: 70px; transform: rotate(5deg); width: 250px; opacity: .97; }
+.try-badge { position: absolute; z-index: 3; left: 46%; bottom: 0; background: var(--gold); color: #24180a; border: 0; border-radius: 999px; padding: 14px 22px; font-weight: 800; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(0,0,0,.6); display: inline-flex; gap: 8px; align-items: center; }
+.try-badge:hover { background: #e4b552; }
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 56px; }
+  .stage { height: 520px; max-width: 460px; width: 100%; margin: 0 auto; }
+  .stage .p1 { left: 0; width: 240px; } .stage .p2 { width: 220px; }
+}
+@media (max-width: 480px) {
+  .stage { height: 440px; }
+  .stage .p1 { width: 200px; } .stage .p2 { width: 185px; top: 60px; }
+  .try-badge { left: auto; right: 6px; }
+}
+
+/* Sections */
+section { padding: 96px 0; }
+@media (max-width: 700px) { section { padding: 68px 0; } }
+
+/* Setup / seconds */
+.setup { background: var(--paper); }
+.setup-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+.setup-head p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+.steps li { position: relative; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px 30px; }
+.steps .num { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 3rem; line-height: 1; color: var(--wine); }
+.steps h3 { font-size: 1.4rem; margin: 14px 0 8px; }
+.steps p { margin: 0; color: var(--muted); }
+.steps .time { display: inline-block; margin-top: 16px; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pine); background: #e1efe8; border-radius: 999px; padding: 5px 11px; }
+.offline-band { margin-top: 20px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; background: var(--night); color: var(--night-ink); border-radius: var(--radius); padding: 28px 32px; }
+.offline-band .big { font-size: 2.4rem; }
+.offline-band h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.offline-band p { margin: 0; color: var(--night-muted); }
+@media (max-width: 860px) { .setup-head { grid-template-columns: 1fr; gap: 16px; } .steps { grid-template-columns: 1fr; } .offline-band { grid-template-columns: 1fr; padding: 26px; } }
+
+/* Feature blocks */
+.feat { display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: center; margin-top: 56px; }
+.feat .phone { position: relative; width: 100%; max-width: 320px; margin: 0 auto; }
+.flist { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+.fitem { display: grid; grid-template-columns: 46px 1fr; gap: 14px; }
+.fitem .ic { width: 46px; height: 46px; border-radius: 13px; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 1.15rem; font-weight: 800; }
+.fitem .ic.soft { background: var(--cream-2); }
+.fitem .ic.pine { background: var(--pine); }
+.fitem h3 { font-family: var(--sans); font-size: 1.02rem; font-weight: 700; letter-spacing: 0; margin: 2px 0 4px; }
+.fitem p { margin: 0; color: var(--muted); font-size: .96rem; }
+@media (max-width: 900px) { .feat { grid-template-columns: 1fr; gap: 40px; } .flist { grid-template-columns: 1fr; } }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
+.duo .card { background: var(--paper); border: 1px solid var(--line); border-radius: 28px; padding: 36px 32px 34px; display: flex; flex-direction: column; }
+.duo .phone { position: relative; width: 250px; margin: 0 auto 30px; }
+.duo .label { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--wine); }
+.duo h3 { font-size: 1.7rem; margin: 6px 0 14px; }
+.duo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.duo li { position: relative; padding-left: 22px; color: var(--muted); }
+.duo li::before { content: ""; position: absolute; left: 0; top: .6em; width: 9px; height: 9px; border-radius: 50%; background: var(--wine); }
+.duo li b { color: var(--ink); }
+@media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+
+.alt { background: var(--paper); }
+.tablet { margin: 56px auto 0; max-width: 900px; border-radius: 30px; padding: 14px; background: #f8f8f6; box-shadow: 0 40px 80px -40px rgba(30,20,10,.45), 0 0 0 1px rgba(0,0,0,.07), inset 0 0 0 2px #e4e4e0; }
+.tablet img { border-radius: 18px; aspect-ratio: 1180/820; width: 100%; }
+.quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+.quad .fitem { grid-template-columns: 1fr; }
+@media (max-width: 900px) { .quad { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .quad { grid-template-columns: 1fr; } .quad .fitem { grid-template-columns: 46px 1fr; } }
+
+/* Custom band */
+.custom { background: linear-gradient(135deg, var(--wine) 0%, #5e101b 100%); color: #fff; border-radius: 32px; padding: 56px 52px; position: relative; overflow: hidden; }
+.custom::after { content: "✦"; position: absolute; right: 40px; top: 20px; font-size: 7rem; color: rgba(255,255,255,.07); }
+.custom h2 em { color: var(--gold); }
+.custom p { max-width: 640px; color: #f1d9da; font-size: 1.1rem; margin: 18px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.chips span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: .95rem; }
+@media (max-width: 600px) { .custom { padding: 40px 26px; border-radius: 24px; } }
+
+/* Contact */
+.contact { background: var(--night); color: var(--night-ink); position: relative; overflow: hidden; }
+.contact .wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.contact .kicker { color: var(--gold); }
+.contact h2 em { color: var(--gold); }
+.contact .lead { color: var(--night-muted); }
+.promise { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 14px; }
+.promise li { display: flex; gap: 12px; align-items: flex-start; color: var(--night-muted); }
+.promise li b { color: var(--night-ink); }
+.promise .ic { flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(217,166,64,.18); color: var(--gold); display: grid; place-items: center; font-size: .85rem; font-weight: 800; margin-top: 1px; }
+form.card { background: var(--paper); color: var(--ink); border-radius: 28px; padding: 34px 32px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); }
+form h3 { font-size: 1.6rem; margin-bottom: 6px; }
+form .sub { margin: 0 0 22px; color: var(--muted); font-size: .95rem; }
+.field { display: grid; gap: 6px; margin-bottom: 16px; }
+.field label { font-weight: 600; font-size: .92rem; }
+.field label i { font-style: normal; color: var(--muted); font-weight: 400; }
+.field input, .field textarea { width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 13px 14px; font-size: 1rem; color: var(--ink); }
+.field input:focus, .field textarea:focus { border-color: var(--wine); outline: none; box-shadow: 0 0 0 3px var(--wine-soft); }
+.field textarea { min-height: 96px; resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+form .btn { width: 100%; justify-content: center; margin-top: 6px; }
+form .btn[disabled] { opacity: .6; cursor: wait; }
+.consent { font-size: .82rem; color: var(--muted); margin: 14px 0 0; }
+.status { margin-top: 14px; border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: .95rem; display: none; }
+.status.ok { display: block; background: #e1efe8; color: #14523d; }
+.status.err { display: block; background: var(--wine-soft); color: var(--wine-2); }
+@media (max-width: 900px) { .contact .wrap { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; gap: 0; } form.card { padding: 26px 20px; } }
+
+footer { background: #0a1913; color: var(--night-muted); font-size: .9rem; padding: 30px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+footer b { color: var(--night-ink); font-family: var(--serif); font-weight: 600; }
+footer .gold { color: var(--gold); }
+footer .legal { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+footer .legal a { color: var(--night-muted); text-decoration: none; }
+footer .legal a:hover { color: var(--night-ink); text-decoration: underline; }
+
+/* Demo modal */
+.modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(6,14,10,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.modal.open { display: flex; }
+.modal-in { display: grid; grid-template-columns: auto 280px; gap: 44px; align-items: center; }
+/* Das Handy hat eine feste Größe (390 × 800 App-Fläche), damit die ganze App ohne Scrollen hineinpasst, und wird per --s auf das Fenster skaliert. */
+.device-box { position: relative; width: calc(414px * var(--s, 1)); height: calc(868px * var(--s, 1)); flex: none; }
+.device { position: absolute; top: 0; left: 0; width: 414px; height: 868px; transform: scale(var(--s, 1)); transform-origin: 0 0; border-radius: 54px; padding: 12px; background: #1c1c1e; box-shadow: 0 50px 100px -30px rgba(0,0,0,.8), inset 0 0 0 2px #3a3a3c, 0 0 0 1px #000; }
+.device::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 104px; height: 30px; background: #000; border-radius: 20px; z-index: 3; }
+.device::after { content: ""; position: absolute; right: -3px; top: 160px; width: 4px; height: 80px; background: #2c2c2e; border-radius: 0 3px 3px 0; }
+.screen { width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #f3f5f2; position: relative; }
+.screen .status-bar { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 36px; font-weight: 700; font-size: .9rem; color: #17231d; background: #f3f5f2; }
+.screen iframe { width: 100%; height: calc(100% - 44px); border: 0; display: block; background: #f3f5f2; }
+.modal-side { color: var(--night-ink); }
+.modal-side .kicker { color: var(--gold); }
+.modal-side h3 { font-size: 2rem; }
+.modal-side p { color: var(--night-muted); margin: 14px 0 0; }
+.modal-side ol { color: var(--night-muted); padding-left: 20px; margin: 16px 0 0; display: grid; gap: 8px; }
+.modal-side ol b { color: var(--night-ink); }
+.modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
+.modal-actions .btn { justify-content: center; }
+.close-x { position: fixed; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 1.5rem; cursor: pointer; z-index: 101; }
+.close-x:hover { background: rgba(255,255,255,.22); }
+@media (max-width: 760px) {
+  .modal { padding: 12px; align-items: flex-start; }
+  .modal-in { grid-template-columns: 1fr; gap: 12px; justify-items: center; padding: 52px 0 0; width: 100%; }
+  .modal-side { text-align: center; max-width: 360px; }
+  .modal-side .kicker, .modal-side h3, .modal-side p.long, .modal-side ol { display: none; }
+  .modal-side p { display: none; }
+  .modal-actions { margin-top: 0; flex-wrap: nowrap; }
+  .modal-actions { margin-top: 12px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .modal-actions .btn { height: 44px; font-size: .9rem; padding: 0 14px; white-space: nowrap; }
+}
+body.lock { overflow: hidden; }
+.m-only { display: none; }
+@media (max-width: 760px) { .d-only { display: none; } .m-only { display: inline; } }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon.svg" alt=""><b>Glühweinkasse</b></a>
+    <div class="nav-links">
+      <a href="#start">In Sekunden startklar</a>
+      <a href="#funktionen">Funktionen</a>
+      <a href="#anfrage">Für deinen Stand</a>
+    </div>
+    <button class="btn btn-gold" data-open-demo>App testen</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Die Kassen-App für den Weihnachtsmarkt</p>
+      <h1>Schneller kassieren. <em>Mehr Zeit für Glühwein.</em></h1>
+      <p class="intro">Tippen statt Kopfrechnen: Die <b>Glühweinkasse</b> addiert jede Bestellung inklusive Pfand, zeigt die Summe riesengroß und rechnet das Rückgeld gleich mit. <b>Mit deinen Getränken und deinen Preisen</b>, gebaut für volle Stände, kalte Finger und lange Schlangen.</p>
+      <ul class="ticks">
+        <li><span class="ic" aria-hidden="true">🍷</span>Ein Tipp pro Getränk, Pfand inklusive</li>
+        <li><span class="ic" aria-hidden="true">⚡</span>Neue Mitarbeiter kassieren nach 30 Sekunden mit</li>
+        <li><span class="ic" aria-hidden="true">📶</span>Läuft danach komplett ohne Internet</li>
+      </ul>
+      <div class="cta-row">
+        <button class="btn btn-gold" data-open-demo>▶ Jetzt im Handy testen</button>
+        <a class="btn btn-line" href="#anfrage">Für meinen Stand anfragen</a>
+      </div>
+      <p class="fine">Läuft im Browser · ohne Anmeldung · ohne App Store</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone p2"><img src="img/phone-summe.webp" alt="" loading="eager"></div>
+      <div class="phone p1"><img src="img/phone-kasse.webp" alt="" loading="eager"></div>
+      <button class="try-badge" data-open-demo tabindex="-1">👆 Ausprobieren</button>
+    </div>
+  </div>
+</header>
+
+<section class="setup" id="start">
+  <div class="wrap">
+    <div class="setup-head">
+      <div>
+        <p class="kicker">Startklar in Sekunden</p>
+        <h2>Neue Mitarbeiter? <em>In 30 Sekunden kassieren sie mit.</em></h2>
+      </div>
+      <p>Kein App Store, kein Konto, kein Passwort, keine Schulung. Du schickst deinem Team einen Link, zum Beispiel in die WhatsApp-Gruppe. Jeder öffnet ihn einmal auf dem eigenen Handy und hat ab da die Kasse eures Stands als App auf dem Home-Bildschirm.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="num">1</div>
+        <h3>Link öffnen</h3>
+        <p>Per Nachricht oder QR-Code am Stand. Die Glühweinkasse öffnet sich direkt im Browser, mit eurem Sortiment und euren Preisen.</p>
+        <span class="time">ca. 5 Sekunden</span>
+      </li>
+      <li>
+        <div class="num">2</div>
+        <h3>Zum Home-Bildschirm</h3>
+        <p>„Teilen“ und „Zum Home-Bildschirm“ antippen. Schon liegt die Kasse mit Glühwein-Tassen-Icon neben den anderen Apps, auf iPhone und Android.</p>
+        <span class="time">ca. 10 Sekunden</span>
+      </li>
+      <li>
+        <div class="num">3</div>
+        <h3>Losverkaufen</h3>
+        <p>Icon antippen und kassieren. Die Tasten sind so klar, dass sich jeder sofort zurechtfindet, auch an der ersten Schicht.</p>
+        <span class="time">sofort</span>
+      </li>
+    </ol>
+    <div class="offline-band">
+      <div class="big" aria-hidden="true">📶</div>
+      <div>
+        <h3>Danach braucht sie kein Internet mehr.</h3>
+        <p>Einmal geöffnet, liegt die komplette Kasse auf dem Handy. Wenn am Samstagabend tausende Besucher das Mobilfunknetz lahmlegen, kassiert ihr einfach weiter. Kein Ladekreis, kein Funkloch, kein Stillstand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funktionen">
+  <div class="wrap">
+    <p class="kicker">01 · An der Kasse</p>
+    <h2>Bestellen in Sekunden, <em style="color:var(--wine)">nicht in Minuten.</em></h2>
+    <p class="lead">Alle Getränke liegen als große Tasten direkt vor dir, sortiert nach Preis. Jeder Tipp zählt eins hoch, unten läuft die Summe live mit.</p>
+    <div class="feat">
+      <div class="phone"><img src="img/phone-kasse.webp" alt="Kassen-Ansicht der Glühweinkasse mit Getränketasten und Summe 49,00 €" loading="lazy"></div>
+      <div class="flist">
+        <div class="fitem"><div class="ic">€</div><div><h3>Große Tasten, Pfand schon drin</h3><p>Jede Taste zeigt den Endpreis inklusive Pfand. Getränke mit gleichem Preis teilen sich eine Taste, zum Beispiel Glühwein rot und Eierpunsch.</p></div></div>
+        <div class="fitem"><div class="ic soft">👆</div><div><h3>Ein Tipp = eins mehr</h3><p>Antippen erhöht die Anzahl, die Minus-Taste darunter korrigiert. Ein kurzes Vibrieren bestätigt jeden Tipp.</p></div></div>
+        <div class="fitem"><div class="ic pine">↩</div><div><h3>Pfand zurück</h3><p>Eigene grüne Taste für zurückgebrachte Becher. Bei reiner Rückgabe zeigt die App den Betrag zum Auszahlen.</p></div></div>
+        <div class="fitem"><div class="ic soft">🥤</div><div><h3>Extras ohne Pfand</h3><p>Limo, Wasser, Schorle, Shot oder Kaugummi bekommen eigene, kleinere Tasten ohne Pfand.</p></div></div>
+        <div class="fitem"><div class="ic soft">↶</div><div><h3>Rückgängig</h3><p>Vertippt? Ein Druck macht den letzten Schritt ungeschehen, beliebig oft hintereinander.</p></div></div>
+        <div class="fitem"><div class="ic soft">🧹</div><div><h3>Alles löschen mit Sicherung</h3><p>Erst der zweite Tipp leert die Bestellung. So geht im Trubel nichts aus Versehen verloren.</p></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:110px">
+      <p class="kicker">02 · Bezahlen &amp; Überblick</p>
+      <h2>Die Summe groß. <em style="color:var(--wine)">Der Abend im Blick.</em></h2>
+      <p class="lead">Ein Tipp auf „Summe“ und der Gast sieht sofort, was er zahlt. Jede abgeschlossene Bestellung landet in der Historie.</p>
+    </div>
+    <div class="duo">
+      <div class="card">
+        <div class="phone"><img src="img/phone-summe.webp" alt="Summen-Ansicht mit 49,00 €, gegeben 70 €, Rückgeld 21,00 €" loading="lazy"></div>
+        <span class="label">Summen-Seite</span>
+        <h3>Kein Kopfrechnen mehr</h3>
+        <ul>
+          <li><b>Riesige Summe</b>, gut lesbar auch über die Theke.</li>
+          <li><b>Rückgeld per Tipp:</b> „Passend“ oder den gegebenen Schein antippen, oder einen beliebigen Betrag eintippen, zum Beispiel 70 €. Das Wechselgeld steht sofort da.</li>
+          <li><b>Becher-Zähler</b> zeigt, wie viele Becher rausgehen und zurückkommen.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="phone"><img src="img/phone-historie.webp" alt="Historie mit Tagesübersicht und letzten Bestellungen" loading="lazy"></div>
+        <span class="label">Historie</span>
+        <h3>Was lief heute?</h3>
+        <ul>
+          <li><b>Tagesübersicht:</b> heute kassiert, Anzahl Bestellungen und Tassengetränke.</li>
+          <li><b>Bearbeiten:</b> gespeicherte Bestellungen wieder öffnen und nachträglich ändern.</li>
+          <li><b>Räumt sich selbst auf:</b> Bestellungen werden nach 48 Stunden automatisch gelöscht.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">03 · Überall dabei</p>
+    <h2>Auf dem Handy. Auf dem Tablet. <em style="color:var(--wine)">Auch ohne Netz.</em></h2>
+    <p class="lead">Auf dem Tablet passen alle Getränke nebeneinander auf einen Bildschirm, auf dem Handy wird alles angenehm groß. Die App passt sich automatisch an.</p>
+    <div class="tablet"><img src="img/tablet-kasse.webp" alt="Glühweinkasse auf dem Tablet mit allen Getränken auf einem Bildschirm" loading="lazy"></div>
+    <div class="quad">
+      <div class="fitem"><div class="ic soft">📶</div><div><h3>Komplett offline</h3><p>Einmal geöffnet, läuft sie ohne Internet weiter. Kein Funkloch hält den Stand auf.</p></div></div>
+      <div class="fitem"><div class="ic soft">🏠</div><div><h3>Eigenes App-Icon</h3><p>Auf dem Home-Bildschirm und wie eine echte App starten, mit Glühwein-Tassen-Icon.</p></div></div>
+      <div class="fitem"><div class="ic soft">📳</div><div><h3>Spürbares Feedback</h3><p>Jeder Tipp vibriert kurz. So weißt du auch ohne hinzusehen, dass er gezählt wurde.</p></div></div>
+      <div class="fitem"><div class="ic soft">🔒</div><div><h3>Daten bleiben am Gerät</h3><p>Keine Anmeldung, kein Konto, kein Server. Bestellungen werden nur lokal gespeichert.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" class="alt">
+  <div class="wrap">
+    <div class="custom">
+      <h2>Deine Getränke. <em>Deine Preise.</em></h2>
+      <p>Die Glühweinkasse wird individuell für deinen Stand angepasst: genau dein Sortiment, deine Preise und dein Pfand, in der Reihenfolge, wie ihr am Stand arbeitet.</p>
+      <div class="chips"><span>Eigene Getränke</span><span>Eigene Preise</span><span>Pfandbetrag nach Wahl</span><span>Tasten-Reihenfolge</span></div>
+      <div class="cta-row"><a class="btn btn-gold" href="#anfrage">Für meinen Stand anfragen</a><button class="btn btn-line" data-open-demo>Erst mal testen</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="anfrage">
+  <div class="snow" aria-hidden="true" style="opacity:.3"></div>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Für deinen Stand</p>
+      <h2>Du willst die Glühweinkasse <em>für deinen Stand?</em></h2>
+      <p class="lead">Hinterlass kurz deine E-Mail und Telefonnummer. Ich melde mich, frage dein Sortiment und deine Preise ab und richte die Kasse für euch ein. Dann bekommst du einen Link, den du an dein Team schickst.</p>
+      <ul class="promise">
+        <li><span class="ic">1</span><span><b>Du meldest dich</b> über das Formular.</span></li>
+        <li><span class="ic">2</span><span><b>Wir sprechen kurz</b> über Getränke, Preise und Pfand.</span></li>
+        <li><span class="ic">3</span><span><b>Du bekommst deinen Link</b> und dein Team ist in Sekunden startklar.</span></li>
+      </ul>
+    </div>
+    <form class="card" id="leadForm" novalidate>
+      <h3>Kontakt aufnehmen</h3>
+      <p class="sub">Unverbindlich. Pflichtfelder sind E-Mail und Telefon.</p>
+      <div class="row2">
+        <div class="field"><label for="f-name">Name <i>(optional)</i></label><input id="f-name" name="Name" autocomplete="name"></div>
+        <div class="field"><label for="f-stand">Stand / Markt <i>(optional)</i></label><input id="f-stand" name="Stand" placeholder="z. B. Glühweinhütte Altstadt"></div>
+      </div>
+      <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="E-Mail" type="email" autocomplete="email" required inputmode="email"></div>
+      <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required inputmode="tel" placeholder="z. B. 0151 23456789"></div>
+      <div class="field"><label for="f-msg">Nachricht <i>(optional)</i></label><textarea id="f-msg" name="Nachricht" placeholder="Wie viele Getränke habt ihr, wann startet euer Markt?"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-wine" type="submit" id="sendBtn">Anfrage senden</button>
+      <p class="consent">Deine Angaben werden nur genutzt, um dich wegen der Glühweinkasse zu kontaktieren. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Glühweinkasse</b> · Die Kassen-App für den Weihnachtsmarkt</span>
+    <span class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span class="gold">Frohe Weihnachten ✦</span></span>
+  </div>
+</footer>
+
+<!-- Demo-Modal -->
+<div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle" hidden>
+  <button class="close-x" id="demoClose" aria-label="Demo schließen">×</button>
+  <div class="modal-in">
+    <div class="device-box" id="deviceBox"><div class="device">
+      <div class="screen">
+        <div class="status-bar"><span id="clock">17:45</span><span aria-hidden="true">✈︎ 🔋</span></div>
+        <iframe id="demoFrame" title="Glühweinkasse Demo" loading="lazy"></iframe>
+      </div>
+    </div></div>
+    <div class="modal-side">
+      <p class="kicker">Live-Demo</p>
+      <h3 id="demoTitle">Probier’s aus.</h3>
+      <p class="long">Das ist die echte App, nur mit Beispielpreisen. Achte auf das Flugzeug oben: Sie läuft auch ohne Netz.</p>
+      <ol>
+        <li><b>Getränke antippen</b>, unten läuft die Summe mit.</li>
+        <li><b>„Summe“</b> drücken und den gegebenen Schein wählen.</li>
+        <li><b>„Neue Bestellung“</b> und in die Historie schauen.</li>
+      </ol>
+      <p>Für deinen Stand passen wir Getränke und Preise an.</p>
+      <div class="modal-actions">
+        <button class="btn btn-line" id="demoReset">↺ <span class="d-only">Demo&nbsp;</span>zurücksetzen</button>
+        <a class="btn btn-gold" href="#anfrage" id="demoToContact"><span class="d-only">Für meinen Stand anfragen</span><span class="m-only">Für meinen Stand</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Kontaktformular: Versand über FormSubmit (formsubmit.co).
+  // Nach der Aktivierung kann die Adresse hier durch den zufälligen FormSubmit-Alias ersetzt werden.
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/david.koenen94@gmail.com";
+
+  var modal = document.getElementById("demoModal");
+  var frame = document.getElementById("demoFrame");
+  var lastFocus = null;
+  function setClock() {
+    var d = new Date();
+    document.getElementById("clock").textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  // Handy so groß wie möglich, aber immer komplett sichtbar
+  function fitDevice() {
+    var vw = window.innerWidth, vh = window.innerHeight, w, h;
+    if (vw > 760) { w = vw - 280 - 44 - 96; h = vh - 40; }
+    else { w = vw - 24; h = vh - 52 - 12 - 44 - 28; }
+    var s = Math.max(0.45, Math.min(1.12, w / 414, h / 868));
+    document.getElementById("deviceBox").style.setProperty("--s", s.toFixed(3));
+  }
+  window.addEventListener("resize", function () { if (modal.classList.contains("open")) fitDevice(); });
+  function openDemo() {
+    fitDevice();
+    lastFocus = document.activeElement;
+    if (!frame.getAttribute("src")) frame.setAttribute("src", "demo.html");
+    setClock();
+    modal.hidden = false; modal.classList.add("open"); document.body.classList.add("lock");
+    document.getElementById("demoClose").focus();
+  }
+  function closeDemo() {
+    modal.classList.remove("open"); modal.hidden = true; document.body.classList.remove("lock");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-open-demo]").forEach(function (b) { b.addEventListener("click", openDemo); });
+  document.getElementById("demoClose").addEventListener("click", closeDemo);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeDemo(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeDemo(); });
+  document.getElementById("demoToContact").addEventListener("click", closeDemo);
+  document.getElementById("demoReset").addEventListener("click", function () {
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("gwk-demo.") === 0) localStorage.removeItem(k); }); } catch (e) {}
+    frame.setAttribute("src", "demo.html?r=" + Date.now());
+  });
+
+  // Formular
+  var form = document.getElementById("leadForm");
+  var status = document.getElementById("formStatus");
+  var btn = document.getElementById("sendBtn");
+  function show(kind, msg) { status.className = "status " + kind; status.textContent = msg; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var mail = form.elements["E-Mail"], tel = form.elements["Telefon"];
+    var okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim());
+    var okTel = tel.value.replace(/[^\d]/g, "").length >= 6;
+    if (!okMail) { show("err", "Bitte gib eine gültige E-Mail-Adresse ein."); mail.focus(); return; }
+    if (!okTel) { show("err", "Bitte gib eine Telefonnummer ein, unter der wir dich erreichen."); tel.focus(); return; }
+    if (form.elements["_honey"].value) return;
+    var data = {
+      _subject: "Neue Anfrage Glühweinkasse" + (form.elements["Stand"].value ? ": " + form.elements["Stand"].value.trim() : ""),
+      _template: "table",
+      _captcha: "false",
+      "Name": form.elements["Name"].value.trim(),
+      "Stand / Markt": form.elements["Stand"].value.trim(),
+      "E-Mail": mail.value.trim(),
+      "Telefon": tel.value.trim(),
+      "Nachricht": form.elements["Nachricht"].value.trim(),
+      _replyto: mail.value.trim()
+    };
+    if (!FORM_ENDPOINT) { show("ok", "Vorschau: Das Formular funktioniert, verschickt aber erst auf der fertigen Website eine E-Mail."); return; }
+    btn.disabled = true; btn.textContent = "Wird gesendet …"; status.className = "status";
+    fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (j.message && /activat/i.test(j.message)) throw new Error("activation"); if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || r.status); }); })
+      .then(function () { form.reset(); show("ok", "Danke! Deine Anfrage ist angekommen. Ich melde mich in Kürze bei dir."); })
+      .catch(function (err) { show("err", err && err.message === "activation" ? "Das Formular wird gerade eingerichtet und ist in Kürze erreichbar. Bitte versuch es später noch einmal." : "Das hat leider nicht geklappt. Bitte prüfe deine Internetverbindung und versuch es noch einmal."); })
+      .then(function () { btn.disabled = false; btn.textContent = "Anfrage senden"; });
+  });
+})();
+</script>
+</body>
+</html>
