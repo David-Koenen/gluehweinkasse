@@ -125,7 +125,7 @@ section { padding: 96px 0; }
 .setup { background: var(--paper); }
 .setup-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
 .setup-head p { color: var(--muted); font-size: 1.1rem; margin: 0; }
-.steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+.steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
 .steps li { position: relative; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px 30px; }
 .steps .num { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 3rem; line-height: 1; color: var(--wine); }
 .steps h3 { font-size: 1.4rem; margin: 14px 0 8px; }
@@ -176,6 +176,15 @@ section { padding: 96px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .chips span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: .95rem; }
 @media (max-width: 600px) { .custom { padding: 40px 26px; border-radius: 24px; } }
+
+/* Admin screenshots */
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
+.shots figure { margin: 0; display: grid; gap: 16px; align-content: start; }
+.shots .phone { position: relative; width: 100%; max-width: 240px; margin: 0 auto; }
+.shots figcaption { color: #f1d9da; font-size: .95rem; text-align: center; }
+.shots figcaption b { display: block; color: #fff; font-size: 1.05rem; margin-bottom: 2px; }
+@media (max-width: 760px) { .shots { grid-template-columns: 1fr; gap: 32px; } .shots .phone { max-width: 230px; } }
+.steps h3 { margin-top: 10px; }
 
 /* Contact */
 .contact { background: var(--night); color: var(--night-ink); position: relative; overflow: hidden; }
@@ -260,6 +269,7 @@ body.lock { overflow: hidden; }
     <div class="nav-links">
       <a href="#start">In Sekunden startklar</a>
       <a href="#funktionen">Funktionen</a>
+      <a href="#admin">Admin-Modus</a>
       <a href="#anfrage">Für deinen Stand</a>
     </div>
     <button class="btn btn-gold" data-open-demo>App testen</button>
@@ -294,112 +304,49 @@ body.lock { overflow: hidden; }
 
 <section class="setup" id="start">
   <div class="wrap">
-    <div class="setup-head">
-      <div>
-        <p class="kicker">Startklar in Sekunden</p>
-        <h2>Neue Mitarbeiter? <em>In 30 Sekunden kassieren sie mit.</em></h2>
-      </div>
-      <p>Kein App Store, kein Konto, kein Passwort, keine Schulung. Du schickst deinem Team einen Link, zum Beispiel in die WhatsApp-Gruppe. Jeder öffnet ihn einmal auf dem eigenen Handy und hat ab da die Kasse eures Stands als App auf dem Home-Bildschirm.</p>
-    </div>
+    <p class="kicker">Startklar in Sekunden</p>
+    <h2>Neue Mitarbeiter? <em>In 30 Sekunden kassieren sie mit.</em></h2>
     <ol class="steps">
-      <li>
-        <div class="num">1</div>
-        <h3>Link öffnen</h3>
-        <p>Per Nachricht oder QR-Code am Stand. Die Glühweinkasse öffnet sich direkt im Browser, mit eurem Sortiment und euren Preisen.</p>
-        <span class="time">ca. 5 Sekunden</span>
-      </li>
-      <li>
-        <div class="num">2</div>
-        <h3>Zum Home-Bildschirm</h3>
-        <p>„Teilen“ und „Zum Home-Bildschirm“ antippen. Schon liegt die Kasse mit Glühwein-Tassen-Icon neben den anderen Apps, auf iPhone und Android.</p>
-        <span class="time">ca. 10 Sekunden</span>
-      </li>
-      <li>
-        <div class="num">3</div>
-        <h3>Losverkaufen</h3>
-        <p>Icon antippen und kassieren. Die Tasten sind so klar, dass sich jeder sofort zurechtfindet, auch an der ersten Schicht.</p>
-        <span class="time">sofort</span>
-      </li>
+      <li><div class="num">1</div><h3>QR-Code scannen</h3><p>Oder den Link per WhatsApp öffnen. Kein App Store, kein Konto, kein Passwort.</p></li>
+      <li><div class="num">2</div><h3>Zum Home-Bildschirm</h3><p>Die Kasse liegt mit eigenem Icon neben den anderen Apps, auf iPhone und Android.</p></li>
+      <li><div class="num">3</div><h3>Losverkaufen</h3><p>Ab jetzt läuft sie komplett offline, auch wenn am Samstagabend das Netz zusammenbricht.</p></li>
     </ol>
-    <div class="offline-band">
-      <div class="big" aria-hidden="true">📶</div>
-      <div>
-        <h3>Danach braucht sie kein Internet mehr.</h3>
-        <p>Einmal geöffnet, liegt die komplette Kasse auf dem Handy. Wenn am Samstagabend tausende Besucher das Mobilfunknetz lahmlegen, kassiert ihr einfach weiter. Kein Ladekreis, kein Funkloch, kein Stillstand.</p>
-      </div>
-    </div>
   </div>
 </section>
 
 <section id="funktionen">
   <div class="wrap">
-    <p class="kicker">01 · An der Kasse</p>
+    <p class="kicker">An der Kasse</p>
     <h2>Bestellen in Sekunden, <em style="color:var(--wine)">nicht in Minuten.</em></h2>
-    <p class="lead">Alle Getränke liegen als große Tasten direkt vor dir, sortiert nach Preis. Jeder Tipp zählt eins hoch, unten läuft die Summe live mit.</p>
     <div class="feat">
       <div class="phone"><img src="img/phone-kasse.webp" alt="Kassen-Ansicht der Glühweinkasse mit Getränketasten, Aufpreis „+ Schuss“ und Summe 47,00 €" loading="lazy"></div>
       <div class="flist">
-        <div class="fitem"><div class="ic">€</div><div><h3>Große Tasten, Pfand schon drin</h3><p>Jede Taste zeigt den Endpreis inklusive Pfand. Getränke mit gleichem Preis teilen sich eine Taste, zum Beispiel Glühwein rot und Eierpunsch.</p></div></div>
-        <div class="fitem"><div class="ic soft">👆</div><div><h3>Ein Tipp = eins mehr</h3><p>Antippen erhöht die Anzahl, die Minus-Taste darunter korrigiert. Ein kurzes Vibrieren bestätigt jeden Tipp.</p></div></div>
-        <div class="fitem"><div class="ic pine">↩</div><div><h3>Pfand zurück</h3><p>Eigene grüne Taste für zurückgebrachte Becher. Bei reiner Rückgabe zeigt die App den Betrag zum Auszahlen.</p></div></div>
-        <div class="fitem"><div class="ic soft">🥤</div><div><h3>Extras und Aufpreise</h3><p>Limo, Wasser, Schorle oder Kaugummi bekommen eigene, kleinere Tasten ohne Pfand. Dazu Aufpreis-Tasten wie „+ Schuss“ für 1,50 €, die einfach auf das Getränk draufkommen.</p></div></div>
-        <div class="fitem"><div class="ic soft">↶</div><div><h3>Rückgängig</h3><p>Vertippt? Ein Druck macht den letzten Schritt ungeschehen, beliebig oft hintereinander.</p></div></div>
-        <div class="fitem"><div class="ic soft">🧹</div><div><h3>Alles löschen mit Sicherung</h3><p>Erst der zweite Tipp leert die Bestellung. So geht im Trubel nichts aus Versehen verloren.</p></div></div>
-      </div>
-    </div>
-
-    <div style="margin-top:110px">
-      <p class="kicker">02 · Bezahlen &amp; Überblick</p>
-      <h2>Die Summe groß. <em style="color:var(--wine)">Der Abend im Blick.</em></h2>
-      <p class="lead">Ein Tipp auf „Summe“ und der Gast sieht sofort, was er zahlt. Jede abgeschlossene Bestellung landet in der Historie.</p>
-    </div>
-    <div class="duo">
-      <div class="card">
-        <div class="phone"><img src="img/phone-summe.webp" alt="Summen-Ansicht mit 47,00 €, gegeben 70 €, Rückgeld 23,00 €" loading="lazy"></div>
-        <span class="label">Summen-Seite</span>
-        <h3>Kein Kopfrechnen mehr</h3>
-        <ul>
-          <li><b>Riesige Summe</b>, gut lesbar auch über die Theke.</li>
-          <li><b>Rückgeld per Tipp:</b> „Passend“ oder den gegebenen Schein antippen, oder einen beliebigen Betrag eintippen, zum Beispiel 70 €. Das Wechselgeld steht sofort da.</li>
-          <li><b>Becher-Zähler</b> zeigt, wie viele Becher rausgehen und zurückkommen.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="phone"><img src="img/phone-historie.webp" alt="Historie mit Tagesübersicht und letzten Bestellungen" loading="lazy"></div>
-        <span class="label">Historie</span>
-        <h3>Was lief heute?</h3>
-        <ul>
-          <li><b>Tagesübersicht:</b> heute kassiert, Anzahl Bestellungen und Tassengetränke.</li>
-          <li><b>Bearbeiten:</b> gespeicherte Bestellungen wieder öffnen und nachträglich ändern.</li>
-          <li><b>Räumt sich selbst auf:</b> Bestellungen werden nach 48 Stunden automatisch gelöscht.</li>
-        </ul>
+        <div class="fitem"><div class="ic">€</div><div><h3>Große Tasten, Pfand schon drin</h3><p>Jeder Tipp zählt eins hoch, die Summe läuft unten live mit. Getränke mit gleichem Preis teilen sich eine Taste.</p></div></div>
+        <div class="fitem"><div class="ic">🥃</div><div><h3>Aufpreise und Extras</h3><p>„+ Schuss“ für 1,50 € kommt einfach aufs Getränk. Limo, Wasser oder Kaugummi haben eigene Tasten ohne Pfand.</p></div></div>
+        <div class="fitem"><div class="ic pine">↩</div><div><h3>Pfand zurück</h3><p>Eigene grüne Taste für zurückgebrachte Becher, bei reiner Rückgabe mit Betrag zum Auszahlen.</p></div></div>
+        <div class="fitem"><div class="ic soft">💶</div><div><h3>Rückgeld auf einen Blick</h3><p>Riesige Summe für den Gast. „Passend“, Schein antippen oder Betrag eintippen, zum Beispiel 70 €.</p></div></div>
+        <div class="fitem"><div class="ic soft">🕘</div><div><h3>Historie und Tagesumsatz</h3><p>Jede Bestellung landet in der Historie und lässt sich nachträglich ändern. Vertippt? Rückgängig mit einem Druck.</p></div></div>
+        <div class="fitem"><div class="ic soft">📱</div><div><h3>Handy und Tablet</h3><p>Passt sich jedem Bildschirm an, vibriert bei jedem Tipp und speichert nur auf dem Gerät.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <p class="kicker">03 · Überall dabei</p>
-    <h2>Auf dem Handy. Auf dem Tablet. <em style="color:var(--wine)">Auch ohne Netz.</em></h2>
-    <p class="lead">Auf dem Tablet passen alle Getränke nebeneinander auf einen Bildschirm, auf dem Handy wird alles angenehm groß. Die App passt sich automatisch an.</p>
-    <div class="tablet"><img src="img/tablet-kasse.webp" alt="Glühweinkasse auf dem Tablet mit allen Getränken auf einem Bildschirm" loading="lazy"></div>
-    <div class="quad">
-      <div class="fitem"><div class="ic soft">📶</div><div><h3>Komplett offline</h3><p>Einmal geöffnet, läuft sie ohne Internet weiter. Kein Funkloch hält den Stand auf.</p></div></div>
-      <div class="fitem"><div class="ic soft">🏠</div><div><h3>Eigenes App-Icon</h3><p>Auf dem Home-Bildschirm und wie eine echte App starten, mit Glühwein-Tassen-Icon.</p></div></div>
-      <div class="fitem"><div class="ic soft">📳</div><div><h3>Spürbares Feedback</h3><p>Jeder Tipp vibriert kurz. So weißt du auch ohne hinzusehen, dass er gezählt wurde.</p></div></div>
-      <div class="fitem"><div class="ic soft">🔒</div><div><h3>Daten bleiben am Gerät</h3><p>Keine Anmeldung, kein Konto, kein Server. Bestellungen werden nur lokal gespeichert.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0" class="alt">
+<section class="alt" id="admin">
   <div class="wrap">
     <div class="custom">
+      <p class="kicker" style="color:var(--gold)">Admin-Modus</p>
       <h2>Deine Getränke. <em>Deine Preise.</em></h2>
-      <p>Die Glühweinkasse wird individuell für deinen Stand angepasst: genau dein Sortiment, deine Preise und dein Pfand, in der Reihenfolge, wie ihr am Stand arbeitet.</p>
-      <div class="chips"><span>Eigene Getränke</span><span>Eigene Preise</span><span>Pfandbetrag nach Wahl</span><span>Tasten-Reihenfolge</span></div>
-      <div class="cta-row"><a class="btn btn-gold" href="#anfrage">Für meinen Stand anfragen</a><button class="btn btn-line" data-open-demo>Erst mal testen</button></div>
+      <p>Mit deinem Lizenzcode schaltest du den Admin-Modus frei. Darin stellst du die Kasse selbst ein und schickst sie per QR-Code an dein Team.</p>
+      <div class="shots">
+        <figure><div class="phone"><img src="img/admin-bearbeiten.webp" alt="Bearbeiten-Modus mit Kacheln zum Verschieben und Löschen" loading="lazy"></div>
+          <figcaption><b>Kacheln anpassen</b>Getränke, Preise, Farben und Reihenfolge, auch für mehrere Stände.</figcaption></figure>
+        <figure><div class="phone"><img src="img/admin-kachel.webp" alt="Fenster „Kachel bearbeiten“ mit Name, Preis, Art und Farbe" loading="lazy"></div>
+          <figcaption><b>Alles mit einem Tipp</b>Name, Symbol, Preis, Pfand oder Aufpreis. Geschützt mit eigener PIN.</figcaption></figure>
+        <figure><div class="phone"><img src="img/admin-qr.webp" alt="Fenster „An Mitarbeiter schicken“ mit QR-Code und Link" loading="lazy"></div>
+          <figcaption><b>An Mitarbeiter schicken</b>QR-Code scannen lassen: Das Team bekommt die fertige Kasse, ohne Bearbeiten.</figcaption></figure>
+      </div>
+      <div class="cta-row"><a class="btn btn-gold" href="#anfrage">Lizenz für meinen Stand anfragen</a><button class="btn btn-line" data-open-demo>Erst mal testen</button></div>
     </div>
   </div>
 </section>
@@ -410,11 +357,11 @@ body.lock { overflow: hidden; }
     <div>
       <p class="kicker">Für deinen Stand</p>
       <h2>Du willst die Glühweinkasse <em>für deinen Stand?</em></h2>
-      <p class="lead">Hinterlass kurz deine E-Mail und Telefonnummer. Ich melde mich, frage dein Sortiment und deine Preise ab und richte die Kasse für euch ein. Dann bekommst du einen Link, den du an dein Team schickst.</p>
+      <p class="lead">Hinterlass kurz deine E-Mail und Telefonnummer. Ich melde mich, schicke dir deinen Lizenzcode und helfe beim Einrichten, wenn du magst.</p>
       <ul class="promise">
         <li><span class="ic">1</span><span><b>Du meldest dich</b> über das Formular.</span></li>
-        <li><span class="ic">2</span><span><b>Wir sprechen kurz</b> über Getränke, Preise und Pfand.</span></li>
-        <li><span class="ic">3</span><span><b>Du bekommst deinen Link</b> und dein Team ist in Sekunden startklar.</span></li>
+        <li><span class="ic">2</span><span><b>Du bekommst deinen Lizenzcode</b> und stellst Getränke, Preise und Pfand ein.</span></li>
+        <li><span class="ic">3</span><span><b>Du schickst den QR-Code ans Team</b> und alle sind in Sekunden startklar.</span></li>
       </ul>
     </div>
     <form class="card" id="leadForm" novalidate>
